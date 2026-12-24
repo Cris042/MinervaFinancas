@@ -4,6 +4,13 @@ A aplicação ajuda a gerir ativos financeiros e a acompanhar patrimônio e sald
 sempre em função de uma **data**: saldo, posição e preço de mercado são conceitos datados, e é isso
 que organiza o desenho inteiro.
 
+**Demonstração:** <https://minerva-financas.onrender.com>. O plano é gratuito: a primeira visita pode
+demorar cerca de um minuto, e os dados voltam à semente a cada reinício. Entre com `usuario0` e
+`senha0`.
+
+O que vale olhar: consulta de 200.000 movimentações com memória constante, regras de saldo válidas
+para qualquer data e débitos concorrentes sem saldo negativo.
+
 ---
 
 ## Sumário
@@ -109,9 +116,9 @@ Tudo o mais é runtime padrão do Java ou já vinha no Spring Boot.
 
 ### Por que SQLite
 
-O enunciado pede banco **embarcado** e execução standalone. SQLite é um arquivo: não há processo
-para subir, porta para abrir nem usuário para criar, e o mesmo binário roda igual na máquina do
-avaliador e no contêiner. Suporta transações ACID, índices e funções de janela — que é exatamente o
+O projeto exige banco **embarcado** e execução standalone. SQLite é um arquivo: não há processo
+para subir, porta para abrir nem usuário para criar, e o mesmo binário roda igual em qualquer
+máquina e no contêiner. Suporta transações ACID, índices e funções de janela — que é exatamente o
 que a validação temporal precisa.
 
 O custo é conhecido e está tratado: **um escritor por vez**. Ver
@@ -129,7 +136,7 @@ o tipo de consulta que a gente acabaria escrevendo à mão em JPQL de qualquer f
 
 ### Frameworks e design patterns usados
 
-O enunciado pede justificativa para o que não é trivial:
+Justificativa do que não é trivial:
 
 - **DDD organizado por entidade (ADR-003).** Cada entidade concentra REST, Actor, Service, Builder,
   DAO, Helper, DTO e domínio conforme a necessidade. O domínio não conhece HTTP nem SQL; a direção
@@ -205,7 +212,7 @@ O ativo **não tem** campo de preço de mercado: o preço vive datado, em `PUT /
 Enviar `precoMercado` no corpo do ativo responde `400` em vez de ser ignorado — tolerar o campo
 esconderia um bug do cliente.
 
-As rotas de preço não vêm do enunciado, que não as especifica. Escolhi `PUT` sobre
+O escopo inicial não especificava as rotas de preço. Escolhi `PUT` sobre
 `{ativo}/precos/{data}` porque a data é a chave natural do preço e casa com o índice único
 `(ativo_id, data)`: o `PUT` fica idempotente por definição, sem precisar decidir à parte o que
 acontece ao recriar um preço que já existe.
@@ -254,12 +261,12 @@ de arquivo ou credencial:
 
 ## Códigos de status HTTP
 
-O enunciado pede as escolhas justificadas:
+Cada escolha tem seu motivo:
 
 | Status | Quando | Por quê |
 |---|---|---|
 | **200** | `GET` e `PUT` bem-sucedidos | leitura ou alteração concluída, com representação a devolver |
-| **201** | criação de lançamento, movimentação, ativo ou preço | um fato novo foi persistido; o corpo é omitido nos POSTs canônicos porque o enunciado diz que não precisam responder conteúdo |
+| **201** | criação de lançamento, movimentação, ativo ou preço | um fato novo foi persistido; o corpo é omitido nos POSTs canônicos porque o contrato não exige conteúdo na resposta |
 | **202** | criação da execução assíncrona | a requisição foi **aceita**, não concluída — que é exatamente a semântica da opção B |
 | **204** | `DELETE` bem-sucedido | a remoção terminou e não há representação a devolver |
 | **400** | JSON malformado, campo ausente, escala ou sinal inválidos, filtro ausente/invertido, fim de semana, fora da janela | o cliente pode corrigir sozinho, sem consultar o estado do servidor. Fim de semana e janela são propriedades **da data enviada**, avaliadas antes de qualquer leitura financeira — por isso 400 e não 409 |
@@ -267,7 +274,7 @@ O enunciado pede as escolhas justificadas:
 | **403** | capacidade incompatível com o papel | o usuário é conhecido; o que falta é permissão |
 | **404** | ativo, recurso ou execução inexistente | inclui execução de **outro** usuário: um 403 ali confirmaria que o id existe |
 | **409** | saldo ou quantidade insuficiente, ativo duplicado, ativo em uso | a requisição é válida, mas conflita com o **estado financeiro persistido** — o cliente precisaria mudar o estado, não o payload |
-| **425** | execução assíncrona ainda em andamento | "cedo demais"; é o status que o enunciado especifica |
+| **425** | execução assíncrona ainda em andamento | "cedo demais"; é o status definido no contrato |
 | **429** | execuções pendentes demais para o usuário | backpressure explícito, em vez de deixar a fila crescer sem limite |
 | **500** | falha não mapeada | inclui falha da execução assíncrona, que **nunca** é mascarada como 425 |
 | **503** | contenção de escrita não resolvida no `busy_timeout` | falha do servidor e retentável pelo cliente |
@@ -277,7 +284,7 @@ do servidor.**
 
 ## Precisão numérica e arredondamento
 
-O enunciado é explícito: valores em reais não têm fração de centavo, preços unitários podem ter mais
+A regra é explícita: valores em reais não têm fração de centavo, preços unitários podem ter mais
 casas, e o arredondamento é **sempre para baixo**.
 
 Nenhum `double` ou `float` existe no código de produção — e isso é verificado pelo pipeline de
@@ -309,7 +316,7 @@ pela quantidade), não 15,00 (média aritmética dos preços). Isso é um caso d
 - **Saldo e posição são por data**, considerando os fatos até ela, inclusive.
 - Movimentações só ocorrem entre a **emissão (inclusive)** e o **vencimento (exclusive)**, de segunda
   a sexta.
-- **Não existe calendário de feriados.** Nem o enunciado nem qualquer outro insumo define um, e
+- **Não existe calendário de feriados.** Nenhum requisito define um, e
   inventá-lo mudaria em silêncio o conjunto de datas aceitas.
 - Consultas de lista exigem `dataInicio` e `dataFim`, ambos inclusivos; saldo e posição exigem `data`.
 - O preço usado é **o mais recente com data menor ou igual** à consulta. Um preço posterior nunca vaza
@@ -410,7 +417,7 @@ faria o cliente esperar para sempre por um resultado que não virá.
 
 ## Thread-safety e concorrência
 
-O enunciado pede as alterações necessárias descritas. São estas:
+O que garante a segurança sob concorrência:
 
 1. **Nenhum estado mutável de requisição em bean singleton.** Os serviços guardam apenas
    dependências. O principal autenticado vive em `ThreadLocal`, definido pelo filtro e **sempre**
@@ -468,9 +475,8 @@ saldo final é R$ 0,00.
 
 ## Interface web
 
-React 19 com TypeScript, empacotado por Vite. Escolhi client-side porque o enunciado permite
-JavaScript/TypeScript nesse caso e porque a interface consome exatamente os mesmos endpoints REST que
-um avaliador chamaria por `curl` — não há um segundo caminho, renderizado no servidor, que pudesse
+React 19 com TypeScript, empacotado por Vite. Escolhi client-side porque a interface consome exatamente os mesmos endpoints REST que
+um cliente chamaria por `curl` — não há um segundo caminho, renderizado no servidor, que pudesse
 divergir do contrato público.
 
 **Execução em desenvolvimento**, com recarga automática:
@@ -540,15 +546,15 @@ não em banco, usam um login exclusivo cada.
 | `AtivoIT` | CRUD, duplicidade sob concorrência, preço por data, seleção histórica |
 | `MovimentacaoIT` | compra, venda, atomicidade, janela, fim de semana, inserção fora de ordem |
 | `PosicaoIT` | as fórmulas ponta a ponta, incluindo posição sem preço elegível |
-| `EscalasIT` | as escalas do enunciado na fronteira HTTP |
+| `EscalasIT` | as escalas do contrato na fronteira HTTP |
 | `SegurancaIT` | Basic, capacidades, isolamento entre usuários, concorrência |
-| `ContratoN3IT` | as cinco rotas canônicas com o payload literal do enunciado, seed, sanitização de erro |
+| `ContratoN3IT` | as cinco rotas canônicas com o payload literal do contrato, seed, sanitização de erro |
 | `PosicaoAssincronaIT` | 202, 425, 200, descarte, isolamento, backpressure |
 | `PosicaoDesempenhoIT` | 200.000 movimentações, heap e paralelismo |
 
 **Testes de integração de verdade.** Cada um sobe o servidor em porta real e chama a API por
 `HttpClient` do JDK — exercita servidor HTTP, JSON, controllers, casos de uso e persistência em
-SQLite. Um mock de camada web provaria menos do que o enunciado pede.
+SQLite. Um mock de camada web provaria menos.
 
 Cada chamada publica request e response em `artifacts/testes/<commit>/<TC>/requisicoes.jsonl`, com o
 cabeçalho `Authorization` reduzido a um booleano — evidência de teste vira artefato de CI, e
@@ -604,14 +610,14 @@ persistente, monte-o em `/app/data` e aponte `SPRING_DATASOURCE_URL` para esse v
 
 ## Premissas assumidas
 
-Onde o enunciado não especifica, a escolha está isolada e documentada, em vez de escondida:
+Onde os requisitos não especificam, a escolha está isolada e documentada, em vez de escondida:
 
-1. **Valores do seed.** O enunciado fixa os *nomes* `ATIVO0`–`ATIVO127` e a *data* `2020-01-02` do
+1. **Valores do seed.** O escopo fixa os *nomes* `ATIVO0`–`ATIVO127` e a *data* `2020-01-02` do
    valor de mercado, mas não o nome de exibição, o tipo, a janela nem o preço de cada ativo. A regra
    usada é determinística e está concentrada em constantes de `SeedInicial`: tipo ciclando entre
    `RV`, `RF` e `FUNDO` pelo índice; emissão `2020-01-01` e vencimento `2030-01-01`; preço
    `10,00 + índice × 0,37`, de R$ 10,00 a R$ 56,99. Trocar essa regra é editar uma linha.
-2. **Rotas de preço de mercado por data.** Não fornecidas no enunciado; a escolha e o motivo estão em
+2. **Rotas de preço de mercado por data.** Não especificadas no escopo inicial; a escolha e o motivo estão em
    [Contrato da API](#contrato-da-api).
 3. **Fuso oficial `America/Sao_Paulo`**, para a noção de "dia".
 4. **Dados criados antes da opção A pertencem a `usuario0`.** Não há migração de propriedade, porque

@@ -42,7 +42,7 @@ Também existem dois papéis com capacidades disjuntas: o administrativo gerenci
 - Custos e limitações: exige tooltip e expansão do trilho para descoberta; o cursor global precisa de estado compartilhável.
 - Riscos: uma data apenas em memória quebra links compartilhados e o voltar do navegador.
 - Trade-off: ganha uma interação para trocar a data e simplicidade; aceita descoberta inicial mais fraca e a complexidade de persistir o cursor na URL.
-- Evidências: escolha explícita do usuário em 2026-09-02 e requisitos temporais do enunciado MAPS.
+- Evidências: escolha explícita do usuário em 2026-09-02 e requisitos temporais do escopo do projeto.
 
 ### Opção 2: B Navegação Primeiro
 - Status na análise: descartada
@@ -101,7 +101,7 @@ Decisão futura possível, fora do escopo atual: adicionar a paleta de comandos 
 - [`docs/fdds/fdd-001-nivel-1.md`](../fdds/fdd-001-nivel-1.md), [`fdd-002-nivel-2-datas.md`](../fdds/fdd-002-nivel-2-datas.md) e [`fdd-003-nivel-3-e-opcoes.md`](../fdds/fdd-003-nivel-3-e-opcoes.md): fluxos de operação e estados.
 
 ## Relações
-- Origem: escolha explícita do usuário em 2026-09-02 e enunciado MAPS.
+- Origem: escolha explícita do usuário em 2026-09-02 e escopo do projeto.
 - ADRs relacionadas: [`ADR-001 Stack da aplicação`](adr-001-stack-da-aplicacao.md).
 - Substitui: nenhuma.
 - Substituída por: nenhuma.

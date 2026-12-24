@@ -91,7 +91,7 @@ DrvFs/WSL, espaços no caminho e a hipótese de que `writable_roots` substituiri
 | Liberação | Por que existe | Custo aceito, nomeado |
 |---|---|---|
 | `Bases/Minerva` gravável | a regra de ferro 3 exige registrar a pendência documental e sincronizar a base Obsidian em até 24 h, ou antes por pedido do usuário, e a base fica fora do repositório | escrita fora do repositório, restrita a um caminho; o diff do PR não prova essa escrita |
-| `Bases/Minerva Financas` gravável | o desafio MAPS agora tem base Obsidian própria, separada do template, por decisão do usuário registrada nesta sessão | escrita fora do repositório, restrita a um caminho específico; o diff do PR não prova essa escrita |
+| `Bases/Minerva Financas` gravável | o projeto agora tem base Obsidian própria, separada do template, por decisão do usuário registrada nesta sessão | escrita fora do repositório, restrita a um caminho específico; o diff do PR não prova essa escrita |
 | `<repo>/.git` gravável | sem ela nenhuma mutação de git acontece dentro da sandbox: o agente que implementa não consegue commitar, e todo o contrato de entrega por branch e PR fica impossível | **`.git/hooks/` passa a ser gravável.** Um hook git executa **no host, fora da sandbox**, na próxima operação git de qualquer ator — sem passar por PR, sem revisão, sem aparecer em diff. É a superfície mais séria criada por esta mudança |
 | `network_access=true` | `git fetch`, `git push` e resolução de nome não funcionam sob o isolamento de rede do `workspace-write` | o isolamento de rede cai para **o turno inteiro**, não só para o `git`. Combinado com `.git/hooks/` gravável e leitura do repositório, é superfície de exfiltração real |
 

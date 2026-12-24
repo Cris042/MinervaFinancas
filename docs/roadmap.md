@@ -1,6 +1,6 @@
 # Roadmap: direção de produto Minerva Finanças
 
-Aplicação de finanças pessoais para o desafio MAPS. A direção é guiada pelo [PRD-001](prds/prd-001-financas-pessoais.md), organizada pelo [HLD-001](hlds/hld-001-arquitetura.md), detalhada nos [FDDs](fdds/README.md) e executada nas [tasks T-001 a T-003](tasks/README.md). A direção visual vigente está na [ADR-002](adrs/adr-002-direcao-visual.md).
+Aplicação de finanças pessoais. A direção é guiada pelo [PRD-001](prds/prd-001-financas-pessoais.md), organizada pelo [HLD-001](hlds/hld-001-arquitetura.md), detalhada nos [FDDs](fdds/README.md) e executada nas [tasks T-001 a T-003](tasks/README.md). A direção visual vigente está na [ADR-002](adrs/adr-002-direcao-visual.md).
 
 ## Fundação documental concluída nesta cadeia
 

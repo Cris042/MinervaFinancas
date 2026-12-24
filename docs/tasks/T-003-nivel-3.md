@@ -33,7 +33,7 @@ Implementar o [FDD-003](../fdds/fdd-003-nivel-3-e-opcoes.md), no qual A **e** B 
 - [ ] Leitura da opção B sem coleção proporcional a 200.000 linhas (D-C4) e partição por `ativo_id` com threads `posicao-worker-<i>` (D-C5).
 
 ## Riscos e lacunas
-- `❓ LACUNA` **valores do seed `ATIVO0`–`ATIVO127`** — nome, tipo, `dataEmissao`, `dataVencimento` e preço inicial por ativo. Dono: usuário; são dados do enunciado MAPS, não decisão arquitetural. Bloqueia apenas o TC-064; o restante do T-003 pode prosseguir.
+- `❓ LACUNA` **valores do seed `ATIVO0`–`ATIVO127`** — nome, tipo, `dataEmissao`, `dataVencimento` e preço inicial por ativo. Dono: usuário; são dados do escopo do projeto, não decisão arquitetural. Bloqueia apenas o TC-064; o restante do T-003 pode prosseguir.
 
 ## Histórico
 - 2026-09-02: A e B tornadas cumulativas e critérios D3 fixados após auditoria.

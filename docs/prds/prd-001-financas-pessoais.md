@@ -9,7 +9,7 @@ Revisor: Patrick Jane
 
 ### Resumo
 
-Permitir registrar e consultar conta corrente e carteira de ativos financeiros, preservando integridade financeira por data. O produto atende o desafio MAPS em níveis progressivos e entrega APIs REST JSON, interface responsiva conforme o contrato de design e execução standalone.
+Permitir registrar e consultar conta corrente e carteira de ativos financeiros, preservando integridade financeira por data. O produto evolui em níveis progressivos e entrega APIs REST JSON, interface responsiva conforme o contrato de design e execução standalone.
 
 ---
 
@@ -58,7 +58,7 @@ Incluso
 Fora de escopo
 - Escolher arquitetura, banco, hospedagem, CI ou framework além das decisões já registradas nas ADRs; isso pertence ao HLD/ADRs.
 - Tema escuro, offline, login visual detalhado, estados vazios, sessão expirada, erros de rede e skeletons ainda não desenhados. Ver [lacunas](../design/nao-desenhado.md).
-- Features não presentes no enunciado MAPS, relatórios, transferências entre contas ou múltiplas moedas.
+- Features não presentes no escopo do projeto, relatórios, transferências entre contas ou múltiplas moedas.
 
 ---
 

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { DIA_UTIL, definirCursorDeData, entrar, lancar, saldoExibido } from './apoio'
 
 /**
- * O caminho completo que o desafio descreve: aportar na conta, comprar um ativo, ver a posição
+ * O caminho completo da aplicação: aportar na conta, comprar um ativo, ver a posição
  * refletir a compra e vender. Cada caso usa um usuário próprio, porque o saldo é estado acumulado e
  * casos que o compartilhassem passariam a depender da ordem de execução.
  */

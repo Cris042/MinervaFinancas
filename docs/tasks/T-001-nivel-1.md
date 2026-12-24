@@ -22,7 +22,7 @@ Implementar somente o contrato fechado no [FDD-001](../fdds/fdd-001-nivel-1.md).
 - `data` é persistida no N1; temporalidade completa fica no N2. Excluir Basic, async, Docker e UI não desenhada.
 
 ## Passos
-1. Remover a árvore vazia `backend/src/**/java/br/com/maps/` e criar as camadas sob `br.com.minerva.financas`, conforme FDD-001 item 7.
+1. Remover a árvore vazia de pacotes herdada em `backend/src/` e criar as camadas sob `br.com.minerva.financas`, conforme FDD-001 item 7.
 2. Ajustar `backend/src/main/resources/schema.sql` para a representação exata da decisão D-A2 (`preco_mercado_e8` e `quantidade_e2` como `INTEGER`) e o perfil `test` de `application.yml` para arquivo temporário por execução (D-A10).
 3. Implementar contratos, validações, contrato de erro único e persistência atômica com `BEGIN IMMEDIATE` (D-A7).
 4. Implementar preço médio ponderado, `rendimento` e `lucro` conforme D1, com floor somente no quociente e nas escalas do item 4 do FDD-001.

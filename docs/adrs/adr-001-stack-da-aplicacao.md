@@ -13,7 +13,7 @@ ai-first: true
 
 ## Para o futuro agente
 
-Esta ADR fixa a stack escolhida para os lotes 1–4 do desafio MAPS e importa sempre que uma dependência, camada de persistência ou representação de dados for adicionada.
+Esta ADR fixa a stack escolhida para os lotes 1–4 do projeto e importa sempre que uma dependência, camada de persistência ou representação de dados for adicionada.
 
 ## Contexto
 
@@ -41,7 +41,7 @@ O desafio exige uma aplicação de finanças pessoais com banco embarcado, APIs 
 - Custos e limitações: SQLite tem um escritor por vez; a aplicação precisa coordenar transações e concorrência; JDBC exige SQL e mapeamento explícitos.
 - Riscos: o nível 3 exige thread-safety e bom desempenho concorrente, enquanto o nível 2 exige saldo não negativo em nenhuma data. O fluxo ler-validar-escrever precisa ser atômico, e a serialização pode virar gargalo.
 - Trade-off: ganha simplicidade operacional, previsibilidade de memória e controle transacional; aceita maior responsabilidade de SQL, serialização de escrita e evolução de schema.
-- Evidências: decisões explícitas do usuário neste task e contrato do enunciado MAPS.
+- Evidências: decisões explícitas do usuário neste task e contrato da API.
 
 ### Opção 2: Java 25 + Spring Boot + Maven + JPA/Hibernate + banco relacional embarcado
 
@@ -85,7 +85,7 @@ Valores financeiros serão armazenados como `long` de centavos (SQLite `INTEGER`
 
 ## Relações
 
-- Origem: task “Lote 1 de 4 do desafio MAPS: governança + fundação”.
+- Origem: task “Lote 1 de 4: governança + fundação”.
 - ADRs relacionadas: nenhuma.
 - Substitui: nenhuma.
 - Substituída por: nenhuma.
