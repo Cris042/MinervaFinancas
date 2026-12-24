@@ -13,4 +13,4 @@ PRDs são criados just-in-time para uma task pela skill [`../skills/gerar-prd.md
 | PRD | Título | Contexto | Status |
 |---|---|---|---|
 
-| [PRD-001](prd-001-financas-pessoais.md) | Minerva Finanças pessoais | Requisitos verificáveis dos níveis 1, 2 e 3 do desafio MAPS | proposta |
+| [PRD-001](prd-001-financas-pessoais.md) | Minerva Finanças pessoais | Requisitos verificáveis dos níveis 1, 2 e 3 do projeto | proposta |

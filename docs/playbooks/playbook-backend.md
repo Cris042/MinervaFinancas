@@ -325,7 +325,7 @@ Em vez de um endpoint por relatório, **um endpoint e uma fábrica**. A regra de
 fábrica quando existirem pelo menos **duas** implementações concretas; antes disso ela é indireção
 sem ganho.
 
-Quando o contrato público fixa rotas distintas — como as cinco rotas literais do enunciado MAPS —,
+Quando o contrato público fixa rotas distintas — como as cinco rotas literais do escopo do projeto —,
 elas **permanecem**. A fábrica elimina a duplicação atrás do controller; não reescreve o contrato.
 
 ## A.1. DDD tático em módulos críticos

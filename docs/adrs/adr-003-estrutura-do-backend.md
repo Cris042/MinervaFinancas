@@ -43,7 +43,7 @@ Duas causas concorreram, e as duas são endereçadas aqui:
 ## Forças e critérios
 
 - O playbook do projeto já prescrevia a cadeia REST → Actor → Service → DAO.
-- O enunciado MAPS fixa literalmente quatro rotas de POST e uma de GET, que não podem mudar.
+- O escopo do projeto fixa literalmente quatro rotas de POST e uma de GET, que não podem mudar.
 - Relatórios e operações irmãs (crédito/débito, compra/venda, posição síncrona/assíncrona) duplicam
   estrutura quando cada uma ganha o próprio caminho de ponta a ponta.
 - Navegar por funcionalidade é mais frequente do que navegar por camada: quem mexe em ativo mexe no
